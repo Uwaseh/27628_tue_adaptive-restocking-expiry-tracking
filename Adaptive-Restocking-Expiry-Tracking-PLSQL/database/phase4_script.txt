@@ -1,0 +1,142 @@
+SQL> CREATE PLUGGABLE DATABASE TUE_27628_HONETTE_ADAPTIVERESTOCK_DB
+  2  ADMIN USER honette_admin IDENTIFIED BY honette
+  3  FILE_NAME_CONVERT = (
+  4    'pdbseed',
+  5    'TUE_27628_HONETTE_ADAPTIVERESTOCK_DB'
+  6  );
+
+Pluggable database created.
+
+SQL>
+SQL> ALTER PLUGGABLE DATABASE TUE_27628_HONETTE_ADAPTIVERESTOCK_DB OPEN;
+
+Pluggable database altered.
+
+SQL> ALTER PLUGGABLE DATABASE TUE_27628_HONETTE_ADAPTIVERESTOCK_DB SAVE STATE;
+
+Pluggable database altered.
+
+SQL> ALTER SESSION SET CONTAINER = TUE_27628_HONETTE_ADAPTIVERESTOCK_DB;
+
+Session altered.
+
+SQL> SHOW CON_NAME;
+
+CON_NAME
+------------------------------
+TUE_27628_HONETTE_ADAPTIVEREST
+OCK_DB
+
+SQL>
+SQL> CREATE TABLESPACE ar_data_ts
+  2  DATAFILE 'ar_data01.dbf'
+  3  SIZE 100M
+  4  AUTOEXTEND ON NEXT 10M MAXSIZE UNLIMITED;
+
+Tablespace created.
+
+SQL>
+Tablespace created.
+
+SQL> CREATE TABLESPACE ar_index_ts
+  2  DATAFILE 'ar_index01.dbf'
+  3  SIZE 50M
+  4  AUTOEXTEND ON NEXT 10M MAXSIZE UNLIMITED;
+
+Tablespace created.
+
+SQL> CREATE TEMPORARY TABLESPACE ar_temp_ts
+  2  TEMPFILE 'ar_temp01.dbf'
+  3  SIZE 50M
+  4  AUTOEXTEND ON;
+
+Tablespace created.
+
+SQL> SELECT tablespace_name, contents
+  2  FROM dba_tablespaces
+  3  WHERE tablespace_name LIKE 'AR_%';
+
+TABLESPACE_NAME                CONTENTS
+------------------------------ ---------------------
+AR_DATA_TS                     PERMANENT
+AR_INDEX_TS                    PERMANENT
+AR_TEMP_TS                     TEMPORARY
+
+SQL> CREATE USER honette IDENTIFIED BY honette
+  2  DEFAULT TABLESPACE ar_data_ts
+  3  TEMPORARY TABLESPACE ar_temp_ts
+  4  QUOTA UNLIMITED ON ar_data_ts;
+
+User created.
+
+SQL> GRANT CONNECT, RESOURCE TO honette;
+
+Grant succeeded.
+
+SQL>
+SQL> GRANT CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
+  2        CREATE PROCEDURE, CREATE TRIGGER, CREATE TYPE
+  3  TO honette;
+
+Grant succeeded.
+
+SQL> ALTER USER honette QUOTA UNLIMITED ON ar_index_ts;
+
+User altered.
+
+SQL> SELECT username, default_tablespace, temporary_tablespace
+  2  FROM dba_users
+  3  WHERE username = 'HONETTE';
+
+USERNAME
+--------------------------------------------------------------------------------
+DEFAULT_TABLESPACE             TEMPORARY_TABLESPACE
+------------------------------ ------------------------------
+HONETTE
+AR_DATA_TS                     AR_TEMP_TS
+
+
+SQL> SHOW PARAMETER sga;
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+allow_group_access_to_sga            boolean     FALSE
+lock_sga                             boolean     FALSE
+pre_page_sga                         boolean     TRUE
+sga_max_size                         big integer 1536M
+sga_min_size                         big integer 0
+sga_target                           big integer 0
+SQL> SHOW PARAMETER pga;
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+pga_aggregate_limit                  big integer 2G
+pga_aggregate_target                 big integer 512M
+SQL>
+SQL>
+SQL> ARCHIVE LOG LIST;
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            C:\app\RugeroOlsen\product\21c\oradata\homes\OraDB21Home1\RDBMS
+Oldest online log sequence     37
+Next log sequence to archive   39
+Current log sequence           39
+SQL>
+SQL>
+SQL>
+SQL>
+SQL> AUTOEXTEND ON NEXT 10M MAXSIZE UNLIMITED;
+SP2-0734: unknown command beginning "AUTOEXTEND..." - rest of line ignored.
+SQL> AUTOEXTEND ON NEXT 10M MAXSIZE UNLIMITED;
+SP2-0734: unknown command beginning "AUTOEXTEND..." - rest of line ignored.
+SQL> SELECT tablespace_name, autoextensible
+  2  FROM dba_data_files
+  3  WHERE tablespace_name LIKE 'AR_%';
+
+TABLESPACE_NAME                AUT
+------------------------------ ---
+AR_DATA_TS                     YES
+AR_INDEX_TS                    YES
+
+SQL>
+
