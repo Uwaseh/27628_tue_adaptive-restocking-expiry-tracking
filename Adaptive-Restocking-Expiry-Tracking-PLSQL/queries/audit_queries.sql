@@ -2,40 +2,29 @@
 -- AUDIT LOG QUERIES
 -- Used to verify trigger enforcement and DML restrictions.
 ------------------------------------------------------------
-
 SELECT *
-FROM dml_audit_log
+FROM audit_log
 ORDER BY audit_id DESC;
 
 SELECT *
-FROM dml_audit_log
-WHERE allowed_flag = 'N'
-ORDER BY attempt_time DESC;
+FROM audit_log
+WHERE status = 'DENIED'
+ORDER BY action_date DESC;
 
 SELECT *
-FROM dml_audit_log
-WHERE allowed_flag = 'Y'
-ORDER BY attempt_time DESC;
-
-SELECT 
-    table_name,
-    operation,
-    COUNT(*) AS total_operations
-FROM dml_audit_log
-GROUP BY table_name, operation
-ORDER BY table_name, operation;
+FROM audit_log
+WHERE status = 'ALLOWED'
+ORDER BY action_date DESC;
 
 SELECT *
-FROM dml_audit_log
-WHERE reason LIKE '%Weekend%'
-ORDER BY attempt_time DESC;
+FROM audit_log
+WHERE message LIKE '%blocked%'
+ORDER BY action_date DESC;
+
 
 SELECT *
-FROM dml_audit_log
-WHERE reason LIKE '%HOLIDAY%'
-ORDER BY attempt_time DESC;
-
-SELECT *
-FROM dml_audit_log
-ORDER BY attempt_time DESC
+FROM audit_log
+ORDER BY action_date DESC
 FETCH FIRST 10 ROWS ONLY;
+
+
