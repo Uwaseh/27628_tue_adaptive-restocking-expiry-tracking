@@ -1,116 +1,104 @@
-# 27628_tue_adaptive-restocking-expiry-tracking
-# Adaptive Restocking & Expiry Tracking System
-
-## Project Overview
-The Adaptive Restocking & Expiry Tracking System is a database-driven solution designed for online perishable goods stores.  
-It automates inventory monitoring, minimizes expiry-related losses, and supports intelligent restocking decisions using Business Intelligence (BI).
+# Adaptive Restocking and Expiry Tracking System  
+**For Online Perishable Goods Store**
 
 ---
 
-## Student Information
+## 📌 Project Overview
+This project implements an Oracle PL/SQL–based system for managing perishable goods in an online store.  
+It focuses on adaptive restocking, expiry tracking, auditing, and business intelligence to reduce waste and support data-driven decision-making.
+
+---
+
+## 👤 Student Information
 - **Name:** Uwase Honette  
 - **Student ID:** 27628  
+- **Course:** Database Systems (Oracle PL/SQL)  
+- **Institution:** AUCA  
+- **Date:** 2025-11-16  
 
 ---
 
-## Problem Statement
-Online perishable goods stores experience major losses due to inadequate expiry tracking and inefficient restocking decisions.  
-Manual inventory processes lead to expired products, stock-outs, and reduced customer satisfaction.
+## ❗ Problem Statement
+Online stores handling perishable goods suffer losses due to poor expiry tracking and manual inventory management.  
+This system automates expiry validation, restocking decisions, auditing, and analytics using Oracle PL/SQL.
 
 ---
 
-## Key Objectives
+## 🎯 Key Objectives
 - Track perishable inventory and expiry dates accurately  
-- Reduce waste caused by expired products  
-- Automate restocking using database logic  
-- Provide BI dashboards, KPIs, and analytical reports  
-- Support auditing and data-driven decision-making  
+- Prevent sale of expired products  
+- Automate restocking logic  
+- Enforce auditing and access control  
+- Provide analytical and BI insights  
 
 ---
 
-## System Architecture Overview
-
-
----
-
-## Entity Relationship Diagram (ERD)
-The ERD defines core entities such as Inventory, Products, Sales, Suppliers, and Expiry Tracking.
-
-📸 **Screenshot Placeholder – ER Diagram**  
-
-
+## ⚙️ Quick Start Instructions
+1. Open **Oracle SQL Developer**
+2. Connect to the project **PDB**
+3. Execute DDL scripts to create tables
+4. Run DML scripts to insert sample data
+5. Compile procedures, functions, triggers, and packages
+6. Execute test cases and review audit logs
 
 ---
 
-## Core Functional Modules
+## 🗂️ System Architecture Overview
+High-level architecture showing database logic, auditing, BI, and monitoring.
 
-### Inventory & Expiry Tracking
-- Tracks stock quantity and expiry dates
-- Automatically flags near-expiry and expired items
-
-📸 **Screenshot Placeholder – Inventory Table / Expiry View**  
-
+![System Architecture](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Tracing/screenshots/PDB_CREATED.PNG)
 
 ---
 
-### Adaptive Restocking Logic
-- Uses sales trends and expiry risk
-- Generates restocking recommendations automatically
+## 📊 Entity Relationship Diagram (ERD)
+Core tables including inventory, products, suppliers, sales, expiry tracking, and audit logs.
 
-📸 **Screenshot Placeholder – Restocking Logic / Output**  
-
+![ERD](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/ERD.PNG)
 
 ---
 
-## Business Intelligence & Analytics
+## 🧱 Database Structure & Sample Data
+Database tables and inserted sample records viewed in Oracle SQL Developer.
 
-### Dashboards
-- Inventory health dashboard
-- Expiry risk dashboard
-- Sales & restocking dashboard
+![Database Structure](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/Screenshot.PNG)
 
-📸 **Screenshot Placeholder – BI Dashboard**  
-
+![Sample Data](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/aggregation.PNG)
 
 ---
 
-### Key Performance Indicators (KPIs)
-- Expiry Rate (%)
-- Waste Reduction (%)
-- Inventory Turnover Ratio
-- Stock-out Frequency
-- Revenue Saved
+## ⚡ Procedures & Triggers
+PL/SQL procedures and triggers enforcing business rules, expiry checks, restocking, and auditing.
 
-📸 **Screenshot Placeholder – KPI Visualization**  
-
+![Audit Procedure](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/audit-procedure.PNG)
 
 ---
 
-## Quick Start Instructions
-1. Create the Oracle database schema and tables  
-2. Execute PL/SQL procedures and triggers  
-3. Insert sample inventory, sales, and supplier data  
-4. Run BI views and KPI queries  
-5. Review dashboards and generated reports  
+## ✅ Test Results & Execution
+Successful execution of procedures and validation logic.
+
+![Test Results](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/Granted.PNG)
 
 ---
 
-## Documentation
-- **Business Intelligence**
-  - `business_intelligence/bi_requirements.md`
-  - `business_intelligence/dashboards.md`
-  - `business_intelligence/kpi_definitions.md`
+## 🔐 Audit Logs
+Audit trail capturing user authentication and database operations.
 
-- **System Documentation**
-  - `documentation/data_dictionary.md`
-  - `documentation/architecture.md`
-  - `documentation/design_decisions.md`
+![Audit Login](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/Audit-login.PNG)
+
+![Audit Archive](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/Archive_log.PNG)
 
 ---
 
-## Conclusion
-This project demonstrates how database automation and business intelligence can be combined to solve real-world challenges in perishable goods inventory management by reducing waste, improving efficiency, and enabling data-driven decisions.
+## 📈 Business Intelligence & Monitoring
+Analytical queries, aggregations, and Oracle Enterprise Manager (OEM) monitoring.
 
-The system follows a layered database-centric architecture with automation and analytics.
+![OEM Monitoring](https://raw.githubusercontent.com/Uwaseh/27628_tue_adaptive-restocking-expiry-tracking/main/Adaptive-Restocking-Expiry-Trac/screenshots/OEM-monitoring.PNG)
 
-📸 **Screenshot Placeholder – System Architecture Diagram**  
+---
+
+## 🏁 Conclusion
+This project demonstrates effective use of Oracle PL/SQL for automation, auditing, and analytics in managing perishable goods.  
+It reduces waste, enforces business rules, and provides meaningful insights for operational and executive decision-making.
+
+---
+
