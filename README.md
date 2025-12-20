@@ -159,6 +159,9 @@ Audit trail capturing logins, data changes, and restricted actions.
 - Analytics queries (aggregations & window functions)
 
 ---
+##  MY INNOVATION
+<img width="1361" height="761" alt="image" src="https://github.com/user-attachments/assets/a256b09d-e2da-4c9c-aa36-c237a333733a" />
+
 
 ## 📘 Data Dictionary (Excerpt)
 
